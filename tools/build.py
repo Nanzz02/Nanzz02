@@ -23,10 +23,13 @@ OUT = ROOT / "assets"
 FONTS = Path(sys.argv[1])
 
 INK = "#15120E"
-YELLOW = "#FFD400"
+LIGHT = "#F5F3FF"
+GRAD = ('<defs><linearGradient id="g" x1="0" y1="0" x2="{x2}" y2="{y2}">'
+        '<stop offset="0" stop-color="#7B2FF7"/><stop offset=".55" stop-color="#2D4BE0"/>'
+        '<stop offset="1" stop-color="#07070D"/></linearGradient></defs>')
 PAPER = "#F7F2E7"
 MUTED = "#5C5546"
-LASER = "#E3241B"
+LASER = "#FF4FD8"
 
 
 class Face:
@@ -91,7 +94,7 @@ def wrap(face, text, size, max_width, max_lines):
     return lines
 
 
-def bars(data, x, y, width, height):
+def bars(data, x, y, width, height, fill=INK):
     modules = barcode.get("code128", data).build()[0]
     unit = width / len(modules)
     rects, i = [], 0
@@ -102,7 +105,7 @@ def bars(data, x, y, width, height):
         if modules[i] == "1":
             rects.append(f'<rect x="{x + i * unit:.2f}" y="{y}" width="{(j - i) * unit:.2f}" height="{height}"/>')
         i = j
-    return f'<g fill="{INK}">{"".join(rects)}</g>'
+    return f'<g fill="{fill}">{"".join(rects)}</g>'
 
 
 def svg(width, height, title, body, style=""):
@@ -126,16 +129,16 @@ def hero():
     bar_x, bar_w, bar_y, bar_h = 836, 400, rule + 26, 72
 
     parts = [
-        f'<rect width="{w}" height="{h}" rx="16" fill="{YELLOW}"/>',
-        mono.path("RETAIL MANAGEMENT + MARKETING", pad, 62, 20, track=1.5),
-        mono.path("PGDM · JIMS ROHINI, DELHI", w - pad, 62, 20, anchor="end", track=1.5),
-        f'<rect x="{pad}" y="82" width="{inner}" height="6" fill="{INK}"/>',
-        display.path("NANDINI GUPTA", pad, baseline, size),
-        f'<rect x="{pad}" y="{rule:.1f}" width="{inner}" height="2" fill="{INK}"/>',
-        tagline.path(sentences[0], pad, rule + 58, tag_size),
-        tagline.path(sentences[1], pad, rule + 58 + tag_size * 1.22, tag_size),
-        bars("NANZZ02", bar_x, bar_y, bar_w, bar_h),
-        mono.path("SKU NANZZ02", bar_x, bar_y + bar_h + 24, 16, track=1.5),
+        GRAD.format(x2=1, y2=1),
+        f'<rect width="{w}" height="{h}" rx="16" fill="url(#g)"/>',
+        mono.path("RETAIL MANAGEMENT + MARKETING", pad, 62, 20, fill=LIGHT, track=1.5),
+        f'<rect x="{pad}" y="82" width="{inner}" height="6" fill="{LIGHT}"/>',
+        display.path("NANDINI GUPTA", pad, baseline, size, fill=LIGHT),
+        f'<rect x="{pad}" y="{rule:.1f}" width="{inner}" height="2" fill="{LIGHT}"/>',
+        tagline.path(sentences[0], pad, rule + 58, tag_size, fill=LIGHT),
+        tagline.path(sentences[1], pad, rule + 58 + tag_size * 1.22, tag_size, fill=LIGHT),
+        bars("NANZZ02", bar_x, bar_y, bar_w, bar_h, fill=LIGHT),
+        mono.path("SKU NANZZ02", bar_x, bar_y + bar_h + 24, 16, fill=LIGHT, track=1.5),
         (
             f'<g class="laser"><rect x="{bar_x - 7}" y="{bar_y - 8}" width="14" height="{bar_h + 16}" '
             f'fill="{LASER}" opacity=".22"/><rect x="{bar_x - 1.5}" y="{bar_y - 8}" width="3" '
@@ -161,9 +164,10 @@ def card(slug, kind, cta, name, copy, sku, metric, unit):
 
     parts = [
         f'<rect x="{m}" y="{m}" width="{w - m * 2}" height="{h - m * 2}" rx="12" fill="{PAPER}"/>',
-        f'<path fill="{YELLOW}" d="M{m} 56V22a12 12 0 0 1 12-12h{w - m * 2 - 24}a12 12 0 0 1 12 12v34z"/>',
-        mono.path(kind, left, 39, 16, track=1.2),
-        mono.path(cta, right, 39, 16, anchor="end", track=1.2),
+        GRAD.format(x2=1, y2=0),
+        f'<path fill="url(#g)" d="M{m} 56V22a12 12 0 0 1 12-12h{w - m * 2 - 24}a12 12 0 0 1 12 12v34z"/>',
+        mono.path(kind, left, 39, 16, fill=LIGHT, track=1.2),
+        mono.path(cta, right, 39, 16, fill=LIGHT, anchor="end", track=1.2),
         display.path(name, left, 118, display.fit(name, 66, inner)),
     ]
     for i, line in enumerate(lines):
