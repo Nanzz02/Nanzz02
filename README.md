@@ -1,4 +1,4 @@
-<img src="assets/banner.svg" width="100%" alt="Nandini Gupta: retail and marketing student. I turn case studies into things you can click.">
+<img src="assets/banner.svg" width="100%" alt="Nandini Gupta: Bit of whimsical . I turn case studies into things you can click.">
 
 <img src="assets/about.svg" width="100%" alt="About: PGDM in Retail and Marketing. Brand strategy, retail spaces and go-to-market. Builds interactive case studies, sites and small tools. Likes F1, Spotify Wrapped and well-made websites.">
 
