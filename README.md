@@ -10,7 +10,6 @@
 
 <p>
 <a href="https://nanzz02.github.io/spotify-find-the-signal/"><img src="assets/p-find-the-signal.svg" width="49%" alt="Find the Signal: A two-minute STP experience for Spotify India, skinned like Wrapped. The room picks the segment."></a>
-<a href="https://nanzz02.github.io/signal-studio/"><img src="assets/p-signal-studio.svg" width="49%" alt="Signal Studio: The same STP engine for any brand. Drop in a brand pack and present."></a>
 <a href="https://nanzz02.github.io/spotify-stp-lab/"><img src="assets/p-spotify-stp-lab.svg" width="49%" alt="Spotify STP Lab: The room plays CMO and runs Spotify's segmentation, targeting and positioning."></a>
 <a href="https://nanzz02.github.io/ob-personal-audit/ob-dashboard.html"><img src="assets/p-ob-audit.svg" width="49%" alt="OB Personal Audit: A brand audit of one, run on myself, as a dashboard with a PDF export."></a>
 </p>
