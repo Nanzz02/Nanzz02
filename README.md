@@ -27,6 +27,7 @@
 
 <p>
 <a href="https://nanzz02.github.io/claude-wrapped/"><img src="assets/p-claude-wrapped.svg" width="49%" alt="Claude Wrapped 2026: Drop in your Claude export and get a Wrapped-style story of your year. Runs in the browser."></a>
+<a href="https://nanzz02.github.io/MinnieMonnie/"><img src="assets/p-minniemonnie.svg" width="49%" alt="MinnieMonnie: A witchy two-player card game in All Wild rules, refereed by Luna, a flying kitten. Play a friend by link."></a>
 <a href="https://nanzz02.github.io/fog-mirror/"><img src="assets/p-fog-mirror.svg" width="49%" alt="Fog Mirror: Your webcam as a foggy bathroom mirror. Wipe it clear with your hand."></a>
 <a href="https://nanzz02.github.io/website-teardowns/"><img src="assets/p-teardowns.svg" width="49%" alt="Website Teardowns: How Lando Norris, Stym Paul and Rishikesh Yawalkar's sites are built, element by element."></a>
 <a href="https://github.com/Nanzz02/modernist-design-system"><img src="assets/p-modernist.svg" width="49%" alt="Modernist: A design system with foundations, components and page templates."></a>
