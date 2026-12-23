@@ -7,7 +7,7 @@ a graph view and a pixel cat at a laptop.
 Text uses system font stacks (SVGs in a README load as <img>, so web fonts are
 blocked). Layout leaves slack for the width differences between platforms.
 
-Usage: python3 tools/build.py        (activity.svg comes from tools/activity.py)
+Usage: python3 tools/build.py
 """
 import math
 import random
@@ -457,8 +457,7 @@ def status():
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     for old in OUT.glob("*.svg"):
-        if old.name != "activity.svg":
-            old.unlink()
+        old.unlink()
     banner()
     about()
     skills()

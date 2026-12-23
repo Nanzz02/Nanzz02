@@ -34,8 +34,4 @@
 <img src="assets/p-shelf-life.svg" width="49%" alt="Shelf Life: My PGDM planner: a planogram timetable and priority-scored assignments.">
 </p>
 
-### Activity
-
-<img src="assets/activity.svg" width="100%" alt="GitHub contribution heatmap for the last year.">
-
 <img src="assets/status.svg" width="100%" alt="">
